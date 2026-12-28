@@ -42,11 +42,13 @@ import fr.paris.lutece.portal.service.rbac.Permission;
 import fr.paris.lutece.portal.service.rbac.ResourceIdService;
 import fr.paris.lutece.portal.service.rbac.ResourceType;
 import fr.paris.lutece.portal.service.rbac.ResourceTypeManager;
-import fr.paris.lutece.portal.service.util.AppLogService;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import fr.paris.lutece.util.ReferenceList;
 
 public class AccessControlResourceIdService extends ResourceIdService
 {
+    private static final Logger LOGGER = LogManager.getLogger( );
     public static final String PERMISSION_CREATE = "CREATE";
     public static final String PERMISSION_DELETE = "DELETE";
     public static final String PERMISSION_MODIFY = "MODIFY";
@@ -114,7 +116,7 @@ public class AccessControlResourceIdService extends ResourceIdService
         }
         catch( NumberFormatException ne )
         {
-            AppLogService.error( ne );
+            LOGGER.debug( "The id of an access control is not a number" );
         }
 
         AccessControl accessControl = AccessControlHome.findByPrimaryKey( nIdAccessControl );

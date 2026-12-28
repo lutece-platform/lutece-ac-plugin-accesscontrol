@@ -56,7 +56,8 @@ import fr.paris.lutece.plugins.accesscontrol.service.IAccessControlService;
 import fr.paris.lutece.portal.business.user.AdminUser;
 import fr.paris.lutece.portal.service.i18n.I18nService;
 import fr.paris.lutece.portal.service.upload.MultipartItem;
-import fr.paris.lutece.portal.service.util.AppLogService;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import fr.paris.lutece.portal.util.mvc.admin.annotations.Controller;
 import fr.paris.lutece.portal.util.mvc.commons.annotations.Action;
 import fr.paris.lutece.portal.util.mvc.commons.annotations.View;
@@ -70,6 +71,7 @@ import fr.paris.lutece.portal.web.upload.MultipartHttpServletRequest;
 @Controller( controllerJsp = "ManageControllerUserCode.jsp", controllerPath = "jsp/admin/plugins/accesscontrol/", right = "USERCODES_MANAGEMENT", securityTokenEnabled = true )
 public class UserCodeControllerJspBean extends AbstractManageAccessControlJspBean
 {
+    private static final Logger LOGGER = LogManager.getLogger( );
 
     private static final long serialVersionUID = 5752966056141055327L;
 
@@ -173,7 +175,7 @@ public class UserCodeControllerJspBean extends AbstractManageAccessControlJspBea
             }
             catch( IOException e )
             {
-                AppLogService.error( "Error reading file", e );
+                LOGGER.error( "The file of the user codes cannot be read", e );
                 addError( MESSAGE_ERROR_NO_FILE, getLocale( ) );
                 return redirectView( request, VIEW_MANAGE_USER_CODE );
             }
