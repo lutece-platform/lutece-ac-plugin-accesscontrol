@@ -119,7 +119,7 @@ public class AccessControlServiceProvider implements IAccessControlServiceProvid
         }
         catch( IOException e )
         {
-            MVCUtils.getLogger( ).error( "Unable to redirect : {} : {}", strTarget, e.getMessage( ), e );
+            MVCUtils.getLogger( ).debug( "Unable to redirect to the access control {}", idAccessControl, e );
         }
         return new XPage( );
     }

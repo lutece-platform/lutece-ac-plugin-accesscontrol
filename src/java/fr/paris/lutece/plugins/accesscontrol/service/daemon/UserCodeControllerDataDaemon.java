@@ -52,6 +52,7 @@ public class UserCodeControllerDataDaemon extends Daemon
         for ( UserCodeControllerData data : invalidList )
         {
             UserCodeControllerDataHome.remove( data.getUser( ), data.getIdAccessControl( ) );
+            countHandled( "expired access code(s) removed", 1 );
         }
 
     }
