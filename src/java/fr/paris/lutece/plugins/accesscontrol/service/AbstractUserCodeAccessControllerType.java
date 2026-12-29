@@ -34,6 +34,9 @@
 package fr.paris.lutece.plugins.accesscontrol.service;
 
 
+import org.apache.logging.log4j.LogManager;
+import fr.paris.lutece.portal.service.util.RepeatedErrorLog;
+import fr.paris.lutece.portal.service.security.SecurityRefusalLog;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
@@ -56,6 +59,7 @@ import fr.paris.lutece.portal.service.template.AppTemplateService;
  */
 public abstract class AbstractUserCodeAccessControllerType implements IAccessControllerType
 {
+    private static final RepeatedErrorLog CONFIG_ERRORS = new RepeatedErrorLog( LogManager.getLogger( ) );
     @Inject
     private IAccessControllerConfigDAO<UserCodeAccessControllerConfig> _dao;
 
@@ -126,6 +130,7 @@ public abstract class AbstractUserCodeAccessControllerType implements IAccessCon
         if ( config == null )
         {
             // controller never configured: refused, it cannot be checked
+            CONFIG_ERRORS.errorWithoutException( String.valueOf( controller.getId( ) ), "The access controller " + controller.getId( ) + " has no configuration: every visitor is refused" );
             return AccessControlUtils.getRefusalMessage( null, request );
         }
 
@@ -138,6 +143,8 @@ public abstract class AbstractUserCodeAccessControllerType implements IAccessCon
         }
         if ( !UserCodeControllerDataHome.checkUserCodeValid( userId, code, controller.getIdAccesscontrol( ) ) )
         {
+            SecurityRefusalLog.log( SecurityRefusalLog.EVENT_ACCESS_DENIED, "invalid_code", SecurityRefusalLog.frontOfficeAccount( request ), request,
+                    "accesscontrol:" + controller.getIdAccesscontrol( ) );
             return AccessControlUtils.getRefusalMessage( config.getErrorMessage( ), request );
         }
         return null;
